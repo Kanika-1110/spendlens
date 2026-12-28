@@ -14,7 +14,7 @@ Runs out of the box in **Demo Mode** tailored for **Indian college students, hos
 - **Category Breakdown Donut Chart (Recharts)** — Interactive donut chart with centered total spent, percentage share, and color-coded legend
 - **Transactions Table below charts** — Search by title/note/category, filter by category/type/range, sort by date (`Newest` / `Oldest`), **Import CSV** (via PapaParse with `Date`, `Description`, `Amount` columns), **Export CSV**, and delete rows
 - **Budget Snapshot** — Quick overview of top category utilization
-- **Month switcher, Load Demo Data & Add Transaction modal** — Load 25 realistic Indian student/professional demo transactions (UPI, Swiggy, Metro, Rent, Stipend) in one click, or add custom entries; all KPI cards, charts, budgets, and table rows update dynamically
+- **Any Month / Specific Date calendar picker, Load Demo Data & Add Transaction modal** — Pick any month/year or any exact date from the interactive calendar popover (with dot indicators on dates that have transactions), load 25 realistic Indian student/hostelite/intern demo transactions in one click, or add custom entries; all KPI cards, charts, budgets, and table rows update dynamically
 
 ### Transactions (`/transactions`)
 - Search by merchant, note, or category

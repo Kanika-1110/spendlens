@@ -48,12 +48,14 @@ interface FinanceContextValue {
   transactions: Transaction[];
   budgets: BudgetLimit[];
   selectedMonth: string;
+  selectedDate: string | null;
   availableMonths: string[];
   summary: SummaryMetrics;
   categoryBreakdown: CategoryBreakdownItem[];
   monthlyCashflow: MonthlyCashflowPoint[];
   budgetStatuses: BudgetStatusItem[];
   setSelectedMonth: (month: string) => void;
+  setSelectedDate: (date: string | null) => void;
   addTransaction: (input: NewTransactionInput) => void;
   importTransactions: (rows: Transaction[], skipped?: number) => void;
   loadDemoData: () => void;
@@ -73,7 +75,20 @@ export function FinanceProvider({ children }: { children: React.ReactNode }) {
   const [accounts, setAccounts] = useState<AccountSummary[]>(MOCK_ACCOUNTS);
   const [transactions, setTransactions] = useState<Transaction[]>(MOCK_TRANSACTIONS);
   const [budgets, setBudgets] = useState<BudgetLimit[]>(DEFAULT_BUDGETS);
-  const [selectedMonth, setSelectedMonth] = useState<string>(ACTIVE_MONTH);
+  const [selectedMonth, setSelectedMonthState] = useState<string>(ACTIVE_MONTH);
+  const [selectedDate, setSelectedDateState] = useState<string | null>(null);
+
+  const setSelectedMonth = useCallback((month: string) => {
+    setSelectedMonthState(month);
+    setSelectedDateState(null);
+  }, []);
+
+  const setSelectedDate = useCallback((date: string | null) => {
+    setSelectedDateState(date);
+    if (date) {
+      setSelectedMonthState(date.slice(0, 7));
+    }
+  }, []);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [notice, setNotice] = useState<NoticeMessage | null>(null);
   const noticeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -100,13 +115,13 @@ export function FinanceProvider({ children }: { children: React.ReactNode }) {
   const availableMonths = useMemo(() => getAvailableMonths(transactions), [transactions]);
 
   const summary = useMemo(
-    () => computeSummaryMetrics(transactions, accounts, selectedMonth),
-    [transactions, accounts, selectedMonth],
+    () => computeSummaryMetrics(transactions, accounts, selectedMonth, selectedDate),
+    [transactions, accounts, selectedMonth, selectedDate],
   );
 
   const categoryBreakdown = useMemo(
-    () => computeCategoryBreakdown(transactions, selectedMonth),
-    [transactions, selectedMonth],
+    () => computeCategoryBreakdown(transactions, selectedMonth, selectedDate),
+    [transactions, selectedMonth, selectedDate],
   );
 
   const monthlyCashflow = useMemo(
@@ -211,12 +226,14 @@ export function FinanceProvider({ children }: { children: React.ReactNode }) {
     transactions,
     budgets,
     selectedMonth,
+    selectedDate,
     availableMonths,
     summary,
     categoryBreakdown,
     monthlyCashflow,
     budgetStatuses,
     setSelectedMonth,
+    setSelectedDate,
     addTransaction,
     importTransactions,
     loadDemoData,

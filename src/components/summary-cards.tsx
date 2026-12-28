@@ -9,37 +9,39 @@ import {
   Wallet,
 } from "lucide-react";
 import { useFinance } from "@/components/finance-provider";
-import { formatINR, formatPercent } from "@/lib/format";
+import { formatINR, formatPercent, formatShortDate } from "@/lib/format";
 
 export function SummaryCards() {
-  const { summary } = useFinance();
+  const { summary, selectedDate } = useFinance();
+  const periodLabel = selectedDate ? formatShortDate(selectedDate) : "Monthly";
+  const comparisonSuffix = selectedDate ? "vs prev day" : "vs last month";
 
   const cards = [
     {
       label: "Total Balance",
       value: formatINR(summary.balance),
       delta: summary.balanceDelta,
-      suffix: "vs last month",
+      suffix: comparisonSuffix,
       positiveIsGood: true,
       icon: Wallet,
       iconColor: "text-accent bg-accent/15",
       deltaUnit: "%",
     },
     {
-      label: "Monthly Income",
+      label: `${periodLabel} Income`,
       value: formatINR(summary.income),
       delta: summary.incomeDelta,
-      suffix: "vs last month",
+      suffix: comparisonSuffix,
       positiveIsGood: true,
       icon: TrendingUp,
       iconColor: "text-positive bg-positive/15",
       deltaUnit: "%",
     },
     {
-      label: "Monthly Expenses",
+      label: `${periodLabel} Expenses`,
       value: formatINR(summary.expenses),
       delta: summary.expensesDelta,
-      suffix: "vs last month",
+      suffix: comparisonSuffix,
       positiveIsGood: false,
       icon: TrendingDown,
       iconColor: "text-warning bg-warning/15",
@@ -49,7 +51,7 @@ export function SummaryCards() {
       label: "Savings Rate",
       value: formatPercent(summary.savingsRate),
       delta: summary.savingsRateDelta,
-      suffix: "pts vs last month",
+      suffix: `pts ${comparisonSuffix}`,
       positiveIsGood: true,
       icon: PiggyBank,
       iconColor: "text-violet bg-violet/15",

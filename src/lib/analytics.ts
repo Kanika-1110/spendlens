@@ -29,15 +29,23 @@ export function computeSummaryMetrics(
   transactions: Transaction[],
   accounts: AccountSummary[],
   selectedMonth = ACTIVE_MONTH,
+  selectedDate: string | null = null,
 ): SummaryMetrics {
   const balance = accounts.reduce((sum, acc) => sum + acc.balance, 0);
 
-  const current = transactions.filter((t) => monthOf(t.date) === selectedMonth);
-  const previousKey =
-    selectedMonth === ACTIVE_MONTH
-      ? PREVIOUS_MONTH
-      : getPreviousMonthKey(selectedMonth);
-  const previous = transactions.filter((t) => monthOf(t.date) === previousKey);
+  const current = selectedDate
+    ? transactions.filter((t) => t.date === selectedDate)
+    : transactions.filter((t) => monthOf(t.date) === selectedMonth);
+
+  const previous = selectedDate
+    ? transactions.filter((t) => t.date === getPreviousDateKey(selectedDate))
+    : transactions.filter(
+        (t) =>
+          monthOf(t.date) ===
+          (selectedMonth === ACTIVE_MONTH
+            ? PREVIOUS_MONTH
+            : getPreviousMonthKey(selectedMonth)),
+      );
 
   const income = current
     .filter((t) => t.type === "income")
@@ -74,14 +82,16 @@ export function computeSummaryMetrics(
 export function computeCategoryBreakdown(
   transactions: Transaction[],
   selectedMonth = ACTIVE_MONTH,
+  selectedDate: string | null = null,
 ): CategoryBreakdownItem[] {
-  const monthExpenses = transactions.filter(
-    (t) => monthOf(t.date) === selectedMonth && t.type === "expense",
-  );
-  const total = monthExpenses.reduce((sum, t) => sum + t.amount, 0);
+  const filteredExpenses = transactions.filter((t) => {
+    if (t.type !== "expense") return false;
+    return selectedDate ? t.date === selectedDate : monthOf(t.date) === selectedMonth;
+  });
+  const total = filteredExpenses.reduce((sum, t) => sum + t.amount, 0);
 
   const totals = new Map<CategoryId, number>();
-  for (const tx of monthExpenses) {
+  for (const tx of filteredExpenses) {
     totals.set(tx.category, (totals.get(tx.category) ?? 0) + tx.amount);
   }
 
@@ -158,5 +168,14 @@ function getPreviousMonthKey(monthKey: string): string {
   const y = date.getFullYear();
   const m = String(date.getMonth() + 1).padStart(2, "0");
   return `${y}-${m}`;
+}
+
+function getPreviousDateKey(isoDate: string): string {
+  const [year, month, day] = isoDate.split("-").map(Number);
+  const date = new Date(year, (month ?? 1) - 1, (day ?? 1) - 1);
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, "0");
+  const d = String(date.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
 }
 

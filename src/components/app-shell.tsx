@@ -3,7 +3,6 @@
 import {
   AlertCircle,
   ArrowLeftRight,
-  Calendar,
   CheckCircle2,
   Database,
   LayoutDashboard,
@@ -15,6 +14,7 @@ import {
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AddTransactionModal } from "@/components/add-transaction-modal";
+import { DateFilterPicker } from "@/components/date-filter-picker";
 import { useFinance } from "@/components/finance-provider";
 
 const NAV_ITEMS = [
@@ -38,23 +38,9 @@ const PAGE_TITLES: Record<string, { title: string; subtitle: string }> = {
   },
 };
 
-function formatMonthOption(monthKey: string): string {
-  const [year, month] = monthKey.split("-").map(Number);
-  const date = new Date(year, (month ?? 1) - 1, 1);
-  return new Intl.DateTimeFormat("en-IN", { month: "short", year: "numeric" }).format(date);
-}
-
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const {
-    availableMonths,
-    selectedMonth,
-    setSelectedMonth,
-    openAddModal,
-    loadDemoData,
-    notice,
-    clearNotice,
-  } = useFinance();
+  const { openAddModal, loadDemoData, notice, clearNotice } = useFinance();
   const header = PAGE_TITLES[pathname] ?? PAGE_TITLES["/"];
 
   return (
@@ -133,21 +119,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </div>
 
           <div className="flex items-center gap-2.5 sm:gap-3">
-            <label className="relative inline-flex items-center">
-              <span className="sr-only">Select month</span>
-              <Calendar className="pointer-events-none absolute left-3 h-4 w-4 text-muted" />
-              <select
-                value={selectedMonth}
-                onChange={(e) => setSelectedMonth(e.target.value)}
-                className="h-10 cursor-pointer appearance-none rounded-xl border border-line bg-panel pl-9 pr-8 text-xs font-medium text-ink transition-colors hover:border-accent/60 focus:border-accent focus:outline-none sm:text-sm"
-              >
-                {availableMonths.map((month) => (
-                  <option key={month} value={month} className="bg-panel text-ink">
-                    {formatMonthOption(month)}
-                  </option>
-                ))}
-              </select>
-            </label>
+            <DateFilterPicker />
 
             <button
               type="button"

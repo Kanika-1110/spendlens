@@ -7,7 +7,7 @@ import { CATEGORIES, MOCK_ACCOUNTS } from "@/lib/mock-data";
 import type { CategoryId, TransactionType } from "@/lib/types";
 
 export function AddTransactionModal() {
-  const { isAddModalOpen, closeAddModal, addTransaction, selectedMonth } = useFinance();
+  const { isAddModalOpen, closeAddModal, addTransaction, selectedMonth, selectedDate } = useFinance();
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   const [type, setType] = useState<TransactionType>("expense");
@@ -23,13 +23,13 @@ export function AddTransactionModal() {
     const dialog = dialogRef.current;
     if (!dialog) return;
     if (isAddModalOpen && !dialog.open) {
-      setDate(`${selectedMonth}-15`);
+      setDate(selectedDate ?? `${selectedMonth}-15`);
       setError("");
       dialog.showModal();
     } else if (!isAddModalOpen && dialog.open) {
       dialog.close();
     }
-  }, [isAddModalOpen, selectedMonth]);
+  }, [isAddModalOpen, selectedMonth, selectedDate]);
 
   const categoryOptions = Object.values(CATEGORIES).filter((item) => item.kind === type);
 
@@ -114,13 +114,12 @@ export function AddTransactionModal() {
                 key={option}
                 type="button"
                 onClick={() => handleTypeChange(option)}
-                className={`rounded-lg py-2 text-xs font-semibold capitalize transition-colors ${
-                  type === option
+                className={`rounded-lg py-2 text-xs font-semibold capitalize transition-colors ${type === option
                     ? option === "expense"
                       ? "bg-panel-elevated text-ink ring-1 ring-line"
                       : "bg-positive/20 text-positive ring-1 ring-positive/40"
                     : "text-muted hover:text-ink"
-                }`}
+                  }`}
               >
                 {option}
               </button>

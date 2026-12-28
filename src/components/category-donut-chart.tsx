@@ -2,7 +2,7 @@
 
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
 import { useFinance } from "@/components/finance-provider";
-import { formatINR } from "@/lib/format";
+import { formatINR, formatShortDate } from "@/lib/format";
 
 interface PieTooltipEntry {
   name: string;
@@ -43,7 +43,7 @@ function CustomDonutTooltip({
 }
 
 export function CategoryDonutChart() {
-  const { categoryBreakdown, summary } = useFinance();
+  const { categoryBreakdown, summary, selectedDate } = useFinance();
 
   return (
     <article className="surface-card flex h-full flex-col p-5 sm:p-6">
@@ -52,13 +52,17 @@ export function CategoryDonutChart() {
           Spending by Category
         </h2>
         <p className="mt-0.5 text-xs text-muted">
-          Breakdown of monthly expenses
+          {selectedDate
+            ? `Expenses on ${formatShortDate(selectedDate)}`
+            : "Breakdown of monthly expenses"}
         </p>
       </div>
 
       {categoryBreakdown.length === 0 ? (
         <div className="flex flex-1 items-center justify-center py-14 text-sm text-muted">
-          No expenses recorded for this month.
+          {selectedDate
+            ? `No expenses recorded on ${formatShortDate(selectedDate)}.`
+            : "No expenses recorded for this month."}
         </div>
       ) : (
         <div className="mt-4 flex flex-1 flex-col items-center gap-5 sm:flex-row xl:flex-col 2xl:flex-row">

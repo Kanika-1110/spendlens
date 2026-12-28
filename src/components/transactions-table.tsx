@@ -40,6 +40,7 @@ export function TransactionsTable({
   const {
     transactions,
     selectedMonth,
+    selectedDate,
     deleteTransaction,
     openAddModal,
     importTransactions,
@@ -57,7 +58,10 @@ export function TransactionsTable({
     const q = query.trim().toLowerCase();
 
     return transactions
-      .filter((tx) => (scope === "month" ? tx.date.startsWith(selectedMonth) : true))
+      .filter((tx) => {
+        if (scope === "all") return true;
+        return selectedDate ? tx.date === selectedDate : tx.date.startsWith(selectedMonth);
+      })
       .filter((tx) => (typeFilter === "all" ? true : tx.type === typeFilter))
       .filter((tx) => (categoryFilter === "all" ? true : tx.category === categoryFilter))
       .filter((tx) =>
@@ -72,7 +76,7 @@ export function TransactionsTable({
         if (diff !== 0) return sortOrder === "desc" ? -diff : diff;
         return sortOrder === "desc" ? b.id.localeCompare(a.id) : a.id.localeCompare(b.id);
       });
-  }, [transactions, scope, selectedMonth, typeFilter, categoryFilter, query, sortOrder]);
+  }, [transactions, scope, selectedMonth, selectedDate, typeFilter, categoryFilter, query, sortOrder]);
 
   const totals = useMemo(() => {
     const income = filtered
@@ -247,7 +251,7 @@ export function TransactionsTable({
               className="h-10 rounded-xl border border-line bg-canvas/70 px-3 text-xs font-medium text-ink focus:border-accent focus:outline-none"
             >
               <option value="month" className="bg-panel text-ink">
-                Selected month
+                {selectedDate ? `Selected (${formatShortDate(selectedDate)})` : "Selected month"}
               </option>
               <option value="all" className="bg-panel text-ink">
                 All months
