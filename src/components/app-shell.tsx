@@ -4,8 +4,12 @@ import {
   AlertCircle,
   ArrowLeftRight,
   CheckCircle2,
+  Cloud,
   Database,
   LayoutDashboard,
+  Loader2,
+  LogIn,
+  LogOut,
   PiggyBank,
   Plus,
   Sparkles,
@@ -14,6 +18,7 @@ import {
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AddTransactionModal } from "@/components/add-transaction-modal";
+import { AuthModal } from "@/components/auth-modal";
 import { DateFilterPicker } from "@/components/date-filter-picker";
 import { useFinance } from "@/components/finance-provider";
 
@@ -40,7 +45,18 @@ const PAGE_TITLES: Record<string, { title: string; subtitle: string }> = {
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const { openAddModal, loadDemoData, notice, clearNotice } = useFinance();
+  const {
+    openAddModal,
+    openAuthModal,
+    loadDemoData,
+    user,
+    dataMode,
+    supabaseConfigured,
+    isSyncing,
+    signOut,
+    notice,
+    clearNotice,
+  } = useFinance();
   const header = PAGE_TITLES[pathname] ?? PAGE_TITLES["/"];
 
   return (
@@ -70,8 +86,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 key={href}
                 href={href}
                 className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${isActive
-                    ? "bg-accent/15 text-[#cbd5ff] ring-1 ring-accent/30"
-                    : "text-muted hover:bg-panel-elevated hover:text-ink"
+                  ? "bg-accent/15 text-[#cbd5ff] ring-1 ring-accent/30"
+                  : "text-muted hover:bg-panel-elevated hover:text-ink"
                   }`}
               >
                 <Icon className={`h-[18px] w-[18px] ${isActive ? "text-accent" : ""}`} />
@@ -82,17 +98,52 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </nav>
 
         <div className="rounded-xl border border-line/90 bg-panel/80 p-3.5">
-          <div className="flex items-center gap-2 text-xs font-semibold text-ink">
-            <Sparkles className="h-3.5 w-3.5 text-positive" />
-            Demo Mode Active
-          </div>
-          <p className="mt-1.5 text-[11px] leading-relaxed text-muted">
-            Using realistic INR mock data. Add Neon &amp; Plaid keys in{" "}
-            <code className="rounded bg-panel-elevated px-1 py-0.5 text-[10px] text-ink">
-              .env.local
-            </code>{" "}
-            to go live.
-          </p>
+          {dataMode === "supabase" && user ? (
+            <>
+              <div className="flex items-center justify-between gap-2 text-xs font-semibold text-ink">
+                <span className="flex items-center gap-2">
+                  {isSyncing ? (
+                    <Loader2 className="h-3.5 w-3.5 animate-spin text-accent" />
+                  ) : (
+                    <Cloud className="h-3.5 w-3.5 text-positive" />
+                  )}
+                  Cloud Synced
+                </span>
+                <span className="h-2 w-2 rounded-full bg-positive" />
+              </div>
+              <p className="mt-1.5 truncate text-[11px] text-muted" title={user.email ?? ""}>
+                {user.email}
+              </p>
+              <button
+                type="button"
+                onClick={() => void signOut()}
+                className="mt-3 inline-flex h-8 w-full items-center justify-center gap-1.5 rounded-lg border border-line bg-panel-elevated text-[11px] font-semibold text-muted transition-colors hover:border-rose-500/40 hover:text-rose-300"
+              >
+                <LogOut className="h-3.5 w-3.5" />
+                Sign Out
+              </button>
+            </>
+          ) : (
+            <>
+              <div className="flex items-center gap-2 text-xs font-semibold text-ink">
+                <Sparkles className="h-3.5 w-3.5 text-positive" />
+                Demo Mode Active
+              </div>
+              <p className="mt-1.5 text-[11px] leading-relaxed text-muted">
+                {supabaseConfigured
+                  ? "Sign in to save transactions in Supabase PostgreSQL."
+                  : "Connect Supabase to persist transactions across reloads."}
+              </p>
+              <button
+                type="button"
+                onClick={openAuthModal}
+                className="mt-3 inline-flex h-8 w-full items-center justify-center gap-1.5 rounded-lg bg-accent/15 text-[11px] font-semibold text-[#cbd5ff] ring-1 ring-accent/35 transition-colors hover:bg-accent/25"
+              >
+                <LogIn className="h-3.5 w-3.5" />
+                {supabaseConfigured ? "Sign In / Sync" : "Connect Supabase"}
+              </button>
+            </>
+          )}
         </div>
       </aside>
 
@@ -170,14 +221,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </nav>
 
       <AddTransactionModal />
+      <AuthModal />
 
       {notice ? (
         <div
           role="status"
           aria-live="polite"
           className={`fixed right-4 bottom-24 z-40 flex max-w-sm items-center gap-2.5 rounded-xl border px-4 py-3 text-xs font-medium shadow-2xl backdrop-blur-md lg:bottom-6 ${notice.kind === "success"
-              ? "border-positive/40 bg-[#10221c]/95 text-positive"
-              : "border-rose-500/40 bg-[#26141a]/95 text-rose-300"
+            ? "border-positive/40 bg-[#10221c]/95 text-positive"
+            : "border-rose-500/40 bg-[#26141a]/95 text-rose-300"
             }`}
         >
           {notice.kind === "success" ? (

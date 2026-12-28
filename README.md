@@ -45,7 +45,7 @@ Runs out of the box in **Demo Mode** tailored for **Indian college students, hos
 | **Framework** | Next.js (App Router) + React + TypeScript |
 | **Styling & UI** | Tailwind CSS + Lucide React |
 | **Charts** | Recharts |
-| **Database & ORM** | PostgreSQL (`@neondatabase/serverless`) + Drizzle ORM |
+| **Database & Auth** | Supabase PostgreSQL (`@supabase/supabase-js`, `@supabase/ssr`) with RLS + Drizzle schema |
 | **Bank Integration** | Plaid API (`plaid`, `react-plaid-link`) in Sandbox mode |
 | **Validation & Security** | Zod + Node.js `crypto` (AES-256-GCM) |
 | **CSV Utility** | PapaParse + native CSV export |
@@ -68,7 +68,20 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-### Optional: Connect PostgreSQL (Neon) & Plaid Sandbox
+### Optional: Connect Supabase PostgreSQL & Auth (Persist Across Reloads)
+
+When no user is logged in (or when Supabase keys aren't set), the app automatically runs in **Demo Mode**. To persist transactions and budgets in PostgreSQL:
+
+1. Create a free project at [supabase.com](https://supabase.com).
+2. Open **SQL Editor → New Query** and run [`supabase/schema.sql`](supabase/schema.sql) — this creates the `transactions` and `budgets` tables with indexes and **Row-Level Security (RLS)** policies so every user only accesses their own data.
+3. Copy `.env.example` to `.env.local` and fill in your Supabase keys (**Settings → API**):
+   ```bash
+   NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+   ```
+4. Restart `npm run dev`, click **Sign In / Sync** in the sidebar, and create an account. Every transaction, CSV import, Demo Data load, and budget edit now persists across page reloads.
+
+### Optional: Connect Direct PostgreSQL (Neon) & Plaid Sandbox
 
 1. Copy `.env.example` to `.env.local`:
    ```bash
@@ -126,11 +139,13 @@ personal-finance-dashboard/
 - [x] Interactive month switcher, live Add Entry modal, CSV export & editable budgets
 - [x] PapaParse CSV import (`Date`, `Description`, `Amount`) with keyword auto-categorization
 - [x] One-click **Load Demo Data** (25 Indian student/professional transactions)
+- [x] Supabase PostgreSQL schema (`supabase/schema.sql`) with Row-Level Security
+- [x] Supabase Auth & live persistence for transactions, CSV imports, and budgets (with automatic Demo Mode fallback when logged out)
 - [x] Drizzle PostgreSQL schema, AES-256-GCM encryption & Plaid Sandbox API routes
-- [ ] Wire live Neon PostgreSQL queries & persisted user auth (Auth.js / Better Auth)
+- [ ] Add live Supabase keys & deploy to Vercel
 - [ ] Persist Plaid `/transactions/sync` added/modified/removed rows & add webhook verification
 - [ ] Add rule-based merchant auto-categorization editor
-- [ ] Add Vitest unit tests & deploy to Vercel
+- [ ] Add Vitest unit tests
 
 ---
 
