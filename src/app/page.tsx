@@ -1,8 +1,8 @@
 import { BudgetSnapshot } from "@/components/budget-snapshot";
 import { CashflowBarChart } from "@/components/cashflow-bar-chart";
 import { CategoryDonutChart } from "@/components/category-donut-chart";
-import { RecentTransactions } from "@/components/recent-transactions";
 import { SummaryCards } from "@/components/summary-cards";
+import { TransactionsTable } from "@/components/transactions-table";
 
 export default function OverviewPage() {
   return (
@@ -20,16 +20,17 @@ export default function OverviewPage() {
         </div>
       </section>
 
-      {/* Secondary Activity & Budget Grid */}
-      <section className="grid grid-cols-1 gap-5 xl:grid-cols-12">
-        <div className="xl:col-span-7">
-          <RecentTransactions />
-        </div>
-        <div className="xl:col-span-5">
-          <BudgetSnapshot />
-        </div>
-      </section>
+      {/* Transactions Table below charts */}
+      <TransactionsTable
+        title="Transactions"
+        subtitle="Search, filter by category, and sort by date"
+        defaultScope="month"
+        showViewAllLink
+        compact
+      />
+
+      {/* Budget Overview */}
+      <BudgetSnapshot />
     </div>
   );
 }
-

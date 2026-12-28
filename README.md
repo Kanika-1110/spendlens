@@ -12,8 +12,9 @@ Runs out of the box in **Demo Mode** with realistic **INR (₹)** mock data acro
 - **4 KPI summary cards (INR ₹)** — Total Balance, Monthly Income, Monthly Expenses, and Savings Rate with month-over-month deltas
 - **Income vs Expenses Bar Chart (Recharts)** — 6-month grouped bar comparison with custom dark tooltip showing net savings
 - **Category Breakdown Donut Chart (Recharts)** — Interactive donut chart with centered total spent, percentage share, and color-coded legend
-- **Recent Transactions & Budget Snapshot** — Quick overview of latest activity and top category utilization
-- **Month switcher & live entry modal** — Switch across months or add new income/expense entries and watch all cards, charts, and budgets update immediately
+- **Transactions Table below charts** — Search by title/note/category, filter by category/type/range, sort by date (`Newest` / `Oldest`), export CSV, and delete rows
+- **Budget Snapshot** — Quick overview of top category utilization
+- **Month switcher & Add Transaction modal** — Input Title, Amount (₹), Type (Income/Expense), Category, and Date; all KPI cards, charts, budgets, and table rows update dynamically
 
 ### Transactions (`/transactions`)
 - Search by merchant, note, or category

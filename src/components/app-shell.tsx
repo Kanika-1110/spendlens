@@ -144,7 +144,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               className="inline-flex h-10 items-center gap-2 rounded-xl bg-accent px-3.5 text-xs font-semibold text-white shadow-[0_6px_18px_rgba(94,128,255,0.28)] transition-all hover:bg-[#7090ff] active:scale-[0.98] sm:px-4 sm:text-sm"
             >
               <Plus className="h-4 w-4" />
-              <span className="hidden sm:inline">Add Entry</span>
+              <span className="hidden sm:inline">Add Transaction</span>
               <span className="sm:hidden">Add</span>
             </button>
           </div>

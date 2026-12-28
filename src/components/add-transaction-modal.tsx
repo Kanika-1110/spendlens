@@ -23,7 +23,7 @@ export function AddTransactionModal() {
     const dialog = dialogRef.current;
     if (!dialog) return;
     if (isAddModalOpen && !dialog.open) {
-      setDate(`${selectedMonth}-28`);
+      setDate(`${selectedMonth}-15`);
       setError("");
       dialog.showModal();
     } else if (!isAddModalOpen && dialog.open) {
@@ -43,7 +43,7 @@ export function AddTransactionModal() {
     event.preventDefault();
     const numericAmount = Number(amount);
     if (!merchant.trim()) {
-      setError("Please enter a merchant or source name.");
+      setError("Please enter a transaction title.");
       return;
     }
     if (!Number.isFinite(numericAmount) || numericAmount <= 0) {
@@ -94,28 +94,43 @@ export function AddTransactionModal() {
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-4 p-5">
-        <div className="grid grid-cols-2 gap-2 rounded-xl bg-canvas/80 p-1">
-          {(["expense", "income"] as const).map((option) => (
-            <button
-              key={option}
-              type="button"
-              onClick={() => handleTypeChange(option)}
-              className={`rounded-lg py-2 text-xs font-semibold capitalize transition-colors ${
-                type === option
-                  ? option === "expense"
-                    ? "bg-panel-elevated text-ink ring-1 ring-line"
-                    : "bg-positive/20 text-positive ring-1 ring-positive/40"
-                  : "text-muted hover:text-ink"
-              }`}
-            >
-              {option}
-            </button>
-          ))}
-        </div>
+        <label className="block space-y-1.5 text-xs font-medium text-muted">
+          Title
+          <input
+            type="text"
+            value={merchant}
+            onChange={(e) => setMerchant(e.target.value)}
+            placeholder={type === "expense" ? "e.g. Zomato Dinner, Uber, Rent" : "e.g. Monthly Salary, Freelance"}
+            className="h-10 w-full rounded-xl border border-line bg-canvas/70 px-3 text-sm text-ink placeholder:text-muted/60 focus:border-accent focus:outline-none"
+            autoFocus
+          />
+        </label>
+
+        <fieldset className="space-y-1.5">
+          <legend className="text-xs font-medium text-muted">Type</legend>
+          <div className="grid grid-cols-2 gap-2 rounded-xl bg-canvas/80 p-1">
+            {(["expense", "income"] as const).map((option) => (
+              <button
+                key={option}
+                type="button"
+                onClick={() => handleTypeChange(option)}
+                className={`rounded-lg py-2 text-xs font-semibold capitalize transition-colors ${
+                  type === option
+                    ? option === "expense"
+                      ? "bg-panel-elevated text-ink ring-1 ring-line"
+                      : "bg-positive/20 text-positive ring-1 ring-positive/40"
+                    : "text-muted hover:text-ink"
+                }`}
+              >
+                {option}
+              </button>
+            ))}
+          </div>
+        </fieldset>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <label className="space-y-1.5 text-xs font-medium text-muted">
-            Amount (INR ₹)
+            Amount (₹)
             <input
               type="number"
               min="1"
@@ -137,17 +152,6 @@ export function AddTransactionModal() {
             />
           </label>
         </div>
-
-        <label className="block space-y-1.5 text-xs font-medium text-muted">
-          Merchant / Source
-          <input
-            type="text"
-            value={merchant}
-            onChange={(e) => setMerchant(e.target.value)}
-            placeholder={type === "expense" ? "e.g. Zomato, Uber, Reliance" : "e.g. Salary, Client"}
-            className="h-10 w-full rounded-xl border border-line bg-canvas/70 px-3 text-sm text-ink placeholder:text-muted/60 focus:border-accent focus:outline-none"
-          />
-        </label>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <label className="space-y-1.5 text-xs font-medium text-muted">
@@ -209,7 +213,7 @@ export function AddTransactionModal() {
             type="submit"
             className="h-10 rounded-xl bg-accent px-5 text-xs font-semibold text-white transition-colors hover:bg-[#7090ff]"
           >
-            Save Entry
+            Add Transaction
           </button>
         </div>
       </form>
