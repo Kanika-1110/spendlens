@@ -7,11 +7,13 @@ import {
   Plus,
   Search,
   Trash2,
+  Upload,
 } from "lucide-react";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { CategoryIcon } from "@/components/category-icon";
 import { useFinance } from "@/components/finance-provider";
+import { parseTransactionsCsv } from "@/lib/csv-import";
 import { formatINR, formatShortDate, formatSignedINR } from "@/lib/format";
 import { CATEGORIES } from "@/lib/mock-data";
 import type { CategoryId, TransactionType } from "@/lib/types";
@@ -35,7 +37,15 @@ export function TransactionsTable({
   showViewAllLink = false,
   compact = false,
 }: TransactionsTableProps) {
-  const { transactions, selectedMonth, deleteTransaction, openAddModal } = useFinance();
+  const {
+    transactions,
+    selectedMonth,
+    deleteTransaction,
+    openAddModal,
+    importTransactions,
+    notify,
+  } = useFinance();
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [query, setQuery] = useState("");
   const [typeFilter, setTypeFilter] = useState<"all" | TransactionType>("all");
@@ -53,8 +63,8 @@ export function TransactionsTable({
       .filter((tx) =>
         q
           ? tx.merchant.toLowerCase().includes(q) ||
-            tx.description.toLowerCase().includes(q) ||
-            CATEGORIES[tx.category].label.toLowerCase().includes(q)
+          tx.description.toLowerCase().includes(q) ||
+          CATEGORIES[tx.category].label.toLowerCase().includes(q)
           : true,
       )
       .sort((a, b) => {
@@ -76,6 +86,19 @@ export function TransactionsTable({
 
   const toggleSortOrder = () => {
     setSortOrder((prev) => (prev === "desc" ? "asc" : "desc"));
+  };
+
+  const handleFileChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file) return;
+
+    const result = await parseTransactionsCsv(file);
+    if (result.error) {
+      notify("error", result.error);
+      return;
+    }
+    importTransactions(result.transactions, result.skipped);
   };
 
   const handleExportCsv = () => {
@@ -130,9 +153,8 @@ export function TransactionsTable({
           <div className="surface-card p-4">
             <p className="text-xs text-muted">Net Cashflow ({filtered.length} rows)</p>
             <p
-              className={`mt-1 font-display text-xl font-bold tabular-nums ${
-                totals.net >= 0 ? "text-positive" : "text-rose-400"
-              }`}
+              className={`mt-1 font-display text-xl font-bold tabular-nums ${totals.net >= 0 ? "text-positive" : "text-rose-400"
+                }`}
             >
               {totals.net >= 0 ? "+" : ""}
               {formatINR(totals.net)}
@@ -242,13 +264,31 @@ export function TransactionsTable({
               {sortOrder === "desc" ? "Newest" : "Oldest"}
             </button>
 
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept=".csv,text/csv"
+              onChange={handleFileChange}
+              className="hidden"
+              aria-label="Upload CSV file"
+            />
+            <button
+              type="button"
+              onClick={() => fileInputRef.current?.click()}
+              title="Upload CSV with Date, Description, Amount columns"
+              className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-line bg-panel-elevated px-3 text-xs font-semibold text-ink transition-colors hover:border-accent/60 hover:text-white"
+            >
+              <Upload className="h-3.5 w-3.5 text-accent" />
+              Import CSV
+            </button>
+
             <button
               type="button"
               onClick={handleExportCsv}
               className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-line bg-panel-elevated px-3 text-xs font-semibold text-ink transition-colors hover:border-accent/60 hover:text-white"
             >
               <Download className="h-3.5 w-3.5" />
-              CSV
+              Export CSV
             </button>
           </div>
         </div>
@@ -317,11 +357,10 @@ export function TransactionsTable({
                     </td>
                     <td className="py-3">
                       <span
-                        className={`inline-flex rounded-full px-2 py-0.5 text-[11px] font-medium capitalize ${
-                          tx.type === "income"
+                        className={`inline-flex rounded-full px-2 py-0.5 text-[11px] font-medium capitalize ${tx.type === "income"
                             ? "bg-positive/12 text-positive"
                             : "bg-accent/12 text-[#a8b8ff]"
-                        }`}
+                          }`}
                       >
                         {tx.type}
                       </span>
@@ -331,19 +370,17 @@ export function TransactionsTable({
                     </td>
                     <td className="py-3">
                       <span
-                        className={`inline-flex rounded-full px-2 py-0.5 text-[11px] font-medium capitalize ${
-                          tx.status === "cleared"
+                        className={`inline-flex rounded-full px-2 py-0.5 text-[11px] font-medium capitalize ${tx.status === "cleared"
                             ? "bg-positive/12 text-positive"
                             : "bg-warning/15 text-warning"
-                        }`}
+                          }`}
                       >
                         {tx.status}
                       </span>
                     </td>
                     <td
-                      className={`py-3 text-right font-semibold tabular-nums ${
-                        tx.type === "income" ? "text-positive" : "text-ink"
-                      }`}
+                      className={`py-3 text-right font-semibold tabular-nums ${tx.type === "income" ? "text-positive" : "text-ink"
+                        }`}
                     >
                       {formatSignedINR(tx.amount, tx.type)}
                     </td>

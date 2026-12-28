@@ -316,3 +316,38 @@ export const MOCK_TRANSACTIONS: Transaction[] = [
   { id: "tx-0705", date: "2026-07-23", merchant: "Shopping & Health", description: "Appliances & clinic", category: "shopping", account: "Axis Ace ••2177", amount: 12300, type: "expense", status: "cleared", source: "demo" },
 ];
 
+/**
+ * 25 realistic Indian student / early-career professional transactions
+ * triggered by the "Load Demo Data" button in the header.
+ */
+export const STUDENT_PRO_DEMO_TRANSACTIONS: Transaction[] = [
+  // December 2026 (20 entries)
+  { id: "demo-25-01", date: "2026-12-01", merchant: "TechNova Labs Stipend", description: "Monthly engineering internship stipend", category: "salary", account: "SBI Student ••3319", amount: 35000, type: "income", status: "cleared", source: "demo" },
+  { id: "demo-25-02", date: "2026-12-02", merchant: "Koramangala PG Rent", description: "UPI AutoPay monthly room rent", category: "housing", account: "HDFC UPI ••4821", amount: 12500, type: "expense", status: "cleared", source: "demo" },
+  { id: "demo-25-03", date: "2026-12-03", merchant: "Namma Metro Smart Card", description: "UPI recharge for commute", category: "transport", account: "HDFC UPI ••4821", amount: 1000, type: "expense", status: "cleared", source: "demo" },
+  { id: "demo-25-04", date: "2026-12-04", merchant: "Swiggy", description: "Hyderabadi biryani dinner", category: "food", account: "HDFC UPI ••4821", amount: 389, type: "expense", status: "cleared", source: "demo" },
+  { id: "demo-25-05", date: "2026-12-05", merchant: "Jio Fiber Recharge", description: "Monthly Wi-Fi bill (UPI)", category: "utilities", account: "HDFC UPI ••4821", amount: 706, type: "expense", status: "cleared", source: "demo" },
+  { id: "demo-25-06", date: "2026-12-06", merchant: "Blinkit", description: "Milk, oats, eggs & fruit", category: "food", account: "HDFC UPI ••4821", amount: 642, type: "expense", status: "cleared", source: "demo" },
+  { id: "demo-25-07", date: "2026-12-07", merchant: "Chai Point", description: "UPI filter coffee & bun maska", category: "food", account: "SBI Student ••3319", amount: 195, type: "expense", status: "cleared", source: "demo" },
+  { id: "demo-25-08", date: "2026-12-08", merchant: "Rapido Bike Taxi", description: "Office to metro station", category: "transport", account: "HDFC UPI ••4821", amount: 85, type: "expense", status: "cleared", source: "demo" },
+  { id: "demo-25-09", date: "2026-12-09", merchant: "Airtel Prepaid", description: "84-day 5G mobile pack", category: "utilities", account: "HDFC UPI ••4821", amount: 859, type: "expense", status: "cleared", source: "demo" },
+  { id: "demo-25-10", date: "2026-12-10", merchant: "Freelance Web Bugfix", description: "UPI payment from startup client", category: "freelance", account: "HDFC UPI ••4821", amount: 8500, type: "income", status: "cleared", source: "demo" },
+  { id: "demo-25-11", date: "2026-12-11", merchant: "Swiggy Instamart", description: "Hostel snacks & cold brew", category: "food", account: "HDFC UPI ••4821", amount: 520, type: "expense", status: "cleared", source: "demo" },
+  { id: "demo-25-12", date: "2026-12-12", merchant: "Amazon India", description: "Mechanical keyboard wrist rest", category: "shopping", account: "Axis Ace ••2177", amount: 1299, type: "expense", status: "cleared", source: "demo" },
+  { id: "demo-25-13", date: "2026-12-13", merchant: "Cult.fit Gym Pass", description: "Monthly student fitness plan", category: "health", account: "Axis Ace ••2177", amount: 1499, type: "expense", status: "cleared", source: "demo" },
+  { id: "demo-25-14", date: "2026-12-14", merchant: "UPI Split — Flatmates", description: "BESCOM electricity bill share", category: "utilities", account: "HDFC UPI ••4821", amount: 780, type: "expense", status: "cleared", source: "demo" },
+  { id: "demo-25-15", date: "2026-12-16", merchant: "Spotify Student", description: "Monthly music subscription", category: "entertainment", account: "Axis Ace ••2177", amount: 59, type: "expense", status: "cleared", source: "demo" },
+  { id: "demo-25-16", date: "2026-12-17", merchant: "Zomato Gold", description: "Weekend South Indian lunch", category: "food", account: "HDFC UPI ••4821", amount: 465, type: "expense", status: "cleared", source: "demo" },
+  { id: "demo-25-17", date: "2026-12-19", merchant: "BookMyShow", description: "IMAX movie ticket", category: "entertainment", account: "Axis Ace ••2177", amount: 540, type: "expense", status: "cleared", source: "demo" },
+  { id: "demo-25-18", date: "2026-12-21", merchant: "Uber Auto", description: "Late night ride back to PG", category: "transport", account: "HDFC UPI ••4821", amount: 230, type: "expense", status: "cleared", source: "demo" },
+  { id: "demo-25-19", date: "2026-12-23", merchant: "Apollo Pharmacy", description: "Cold meds & vitamin D3", category: "health", account: "SBI Student ••3319", amount: 410, type: "expense", status: "cleared", source: "demo" },
+  { id: "demo-25-20", date: "2026-12-26", merchant: "Myntra", description: "Winter hoodie & backpack", category: "shopping", account: "Axis Ace ••2177", amount: 2499, type: "expense", status: "pending", source: "demo" },
+
+  // November 2026 (5 entries for cashflow bar chart & MoM comparison)
+  { id: "demo-25-21", date: "2026-11-01", merchant: "TechNova Labs Stipend", description: "Monthly engineering internship stipend", category: "salary", account: "SBI Student ••3319", amount: 35000, type: "income", status: "cleared", source: "demo" },
+  { id: "demo-25-22", date: "2026-11-02", merchant: "Koramangala PG Rent", description: "UPI AutoPay monthly room rent", category: "housing", account: "HDFC UPI ••4821", amount: 12500, type: "expense", status: "cleared", source: "demo" },
+  { id: "demo-25-23", date: "2026-11-11", merchant: "Swiggy & Mess Tiffin", description: "November food & groceries", category: "food", account: "HDFC UPI ••4821", amount: 4850, type: "expense", status: "cleared", source: "demo" },
+  { id: "demo-25-24", date: "2026-11-18", merchant: "Delhi/Namma Metro Pass", description: "Monthly metro & Rapido rides", category: "transport", account: "HDFC UPI ••4821", amount: 1650, type: "expense", status: "cleared", source: "demo" },
+  { id: "demo-25-25", date: "2026-11-24", merchant: "Flipkart & Utilities", description: "Headphones & electricity share", category: "shopping", account: "Axis Ace ••2177", amount: 3900, type: "expense", status: "cleared", source: "demo" },
+];
+

@@ -12,9 +12,9 @@ Runs out of the box in **Demo Mode** with realistic **INR (₹)** mock data acro
 - **4 KPI summary cards (INR ₹)** — Total Balance, Monthly Income, Monthly Expenses, and Savings Rate with month-over-month deltas
 - **Income vs Expenses Bar Chart (Recharts)** — 6-month grouped bar comparison with custom dark tooltip showing net savings
 - **Category Breakdown Donut Chart (Recharts)** — Interactive donut chart with centered total spent, percentage share, and color-coded legend
-- **Transactions Table below charts** — Search by title/note/category, filter by category/type/range, sort by date (`Newest` / `Oldest`), export CSV, and delete rows
+- **Transactions Table below charts** — Search by title/note/category, filter by category/type/range, sort by date (`Newest` / `Oldest`), **Import CSV** (via PapaParse with `Date`, `Description`, `Amount` columns), **Export CSV**, and delete rows
 - **Budget Snapshot** — Quick overview of top category utilization
-- **Month switcher & Add Transaction modal** — Input Title, Amount (₹), Type (Income/Expense), Category, and Date; all KPI cards, charts, budgets, and table rows update dynamically
+- **Month switcher, Load Demo Data & Add Transaction modal** — Load 25 realistic Indian student/professional demo transactions (UPI, Swiggy, Metro, Rent, Stipend) in one click, or add custom entries; all KPI cards, charts, budgets, and table rows update dynamically
 
 ### Transactions (`/transactions`)
 - Search by merchant, note, or category
@@ -124,10 +124,12 @@ personal-finance-dashboard/
 - [x] Sidebar navigation (Overview, Transactions, Budgets) & mobile bottom nav
 - [x] 4 INR (₹) KPI summary cards, Category Donut Chart & Income-vs-Expense Bar Chart
 - [x] Interactive month switcher, live Add Entry modal, CSV export & editable budgets
+- [x] PapaParse CSV import (`Date`, `Description`, `Amount`) with keyword auto-categorization
+- [x] One-click **Load Demo Data** (25 Indian student/professional transactions)
 - [x] Drizzle PostgreSQL schema, AES-256-GCM encryption & Plaid Sandbox API routes
 - [ ] Wire live Neon PostgreSQL queries & persisted user auth (Auth.js / Better Auth)
 - [ ] Persist Plaid `/transactions/sync` added/modified/removed rows & add webhook verification
-- [ ] Add CSV statement import UI & rule-based merchant auto-categorization
+- [ ] Add rule-based merchant auto-categorization editor
 - [ ] Add Vitest unit tests & deploy to Vercel
 
 ---
