@@ -26,7 +26,7 @@ const NAV_ITEMS = [
 const PAGE_TITLES: Record<string, { title: string; subtitle: string }> = {
   "/": {
     title: "Financial Overview",
-    subtitle: "Track your net balance, cashflow, and monthly spending in INR.",
+    subtitle: "Built for Indian students, hostelites & interns — track UPI, mess, rent & stipend in INR.",
   },
   "/transactions": {
     title: "Transactions",
@@ -69,7 +69,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <p className="font-display text-base font-bold tracking-tight text-ink">
               FinPulse
             </p>
-            <p className="text-xs text-muted">Personal Finance</p>
+            <p className="text-xs text-muted">Students · Hostel · Interns</p>
           </div>
         </Link>
 

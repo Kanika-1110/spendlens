@@ -176,43 +176,10 @@ export function FinanceProvider({ children }: { children: React.ReactNode }) {
 
   const loadDemoData = () => {
     setTransactions(STUDENT_PRO_DEMO_TRANSACTIONS);
-    setAccounts([
-      {
-        id: "demo-acc-hdfc",
-        name: "UPI Checking",
-        institution: "HDFC Bank",
-        mask: "4821",
-        type: "checking",
-        balance: 64200,
-      },
-      {
-        id: "demo-acc-sbi",
-        name: "Student Savings",
-        institution: "SBI",
-        mask: "3319",
-        type: "savings",
-        balance: 28500,
-      },
-      {
-        id: "demo-acc-axis",
-        name: "Ace Credit Card",
-        institution: "Axis Bank",
-        mask: "2177",
-        type: "credit",
-        balance: -4358,
-      },
-    ]);
-    setBudgets([
-      { category: "housing", monthlyLimit: 13000 },
-      { category: "food", monthlyLimit: 3500 },
-      { category: "transport", monthlyLimit: 2000 },
-      { category: "shopping", monthlyLimit: 4000 },
-      { category: "utilities", monthlyLimit: 2500 },
-      { category: "health", monthlyLimit: 2000 },
-      { category: "entertainment", monthlyLimit: 1200 },
-    ]);
+    setAccounts(MOCK_ACCOUNTS);
+    setBudgets(DEFAULT_BUDGETS);
     setSelectedMonth(ACTIVE_MONTH);
-    notify("success", "Loaded 25 realistic Indian student/professional demo transactions.");
+    notify("success", "Loaded 25 student, hostel & intern demo transactions.");
   };
 
   const deleteTransaction = (id: string) => {

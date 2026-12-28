@@ -10,6 +10,11 @@ export interface CsvImportResult {
 const INCOME_KEYWORDS = [
   "salary",
   "stipend",
+  "allowance",
+  "pocket money",
+  "scholarship",
+  "hackathon",
+  "prize",
   "freelance",
   "payroll",
   "bonus",
@@ -24,8 +29,8 @@ const INCOME_KEYWORDS = [
 
 const CATEGORY_RULES: Array<{ category: CategoryId; keywords: string[] }> = [
   { category: "salary", keywords: ["salary", "payroll", "stipend", "bonus"] },
-  { category: "freelance", keywords: ["freelance", "consulting", "payout", "client", "invoice"] },
-  { category: "housing", keywords: ["rent", "pg ", "hostel", "deposit", "brokerage", "flat", "society"] },
+  { category: "freelance", keywords: ["allowance", "pocket money", "scholarship", "hackathon", "prize", "freelance", "consulting", "payout", "client", "invoice"] },
+  { category: "housing", keywords: ["rent", "pg ", "hostel", "deposit", "brokerage", "flat", "society", "room"] },
   {
     category: "food",
     keywords: [
@@ -40,8 +45,11 @@ const CATEGORY_RULES: Array<{ category: CategoryId; keywords: string[] }> = [
       "cafe",
       "coffee",
       "chai",
+      "tapri",
       "canteen",
       "mess",
+      "tiffin",
+      "maggi",
       "dinner",
       "lunch",
       "restaurant",
@@ -79,6 +87,7 @@ const CATEGORY_RULES: Array<{ category: CategoryId; keywords: string[] }> = [
       "recharge",
       "broadband",
       "wifi",
+      "wi-fi",
       "fiber",
       "electricity",
       "bescom",
@@ -87,6 +96,10 @@ const CATEGORY_RULES: Array<{ category: CategoryId; keywords: string[] }> = [
       "gas",
       "bill",
       "mobile",
+      "laundry",
+      "dhobi",
+      "xerox",
+      "print",
     ],
   },
   {
@@ -95,11 +108,11 @@ const CATEGORY_RULES: Array<{ category: CategoryId; keywords: string[] }> = [
   },
   {
     category: "entertainment",
-    keywords: ["netflix", "spotify", "prime", "hotstar", "bookmyshow", "movie", "cinema", "concert", "game", "steam", "youtube"],
+    keywords: ["netflix", "spotify", "prime", "hotstar", "bookmyshow", "movie", "cinema", "concert", "game", "steam", "youtube", "trip"],
   },
   {
     category: "shopping",
-    keywords: ["amazon", "flipkart", "myntra", "ajio", "nykaa", "meesho", "decathlon", "croma", "shopping", "mall", "store"],
+    keywords: ["amazon", "flipkart", "myntra", "ajio", "nykaa", "meesho", "decathlon", "croma", "shopping", "mall", "store", "book", "stationery", "coursera", "udemy"],
   },
 ];
 

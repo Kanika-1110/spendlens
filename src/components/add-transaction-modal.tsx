@@ -15,8 +15,8 @@ export function AddTransactionModal() {
   const [description, setDescription] = useState("");
   const [amount, setAmount] = useState("");
   const [category, setCategory] = useState<CategoryId>("food");
-  const [account, setAccount] = useState("HDFC Savings ••4821");
-  const [date, setDate] = useState(`${selectedMonth}-28`);
+  const [account, setAccount] = useState("HDFC UPI ••4821");
+  const [date, setDate] = useState(`${selectedMonth}-15`);
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -100,7 +100,7 @@ export function AddTransactionModal() {
             type="text"
             value={merchant}
             onChange={(e) => setMerchant(e.target.value)}
-            placeholder={type === "expense" ? "e.g. Zomato Dinner, Uber, Rent" : "e.g. Monthly Salary, Freelance"}
+            placeholder={type === "expense" ? "e.g. Hostel Mess, Chai Tapri, Metro" : "e.g. Internship Stipend, Allowance"}
             className="h-10 w-full rounded-xl border border-line bg-canvas/70 px-3 text-sm text-ink placeholder:text-muted/60 focus:border-accent focus:outline-none"
             autoFocus
           />
@@ -177,7 +177,13 @@ export function AddTransactionModal() {
               className="h-10 w-full rounded-xl border border-line bg-canvas/70 px-3 text-sm text-ink focus:border-accent focus:outline-none"
             >
               {MOCK_ACCOUNTS.map((acc) => {
-                const label = `${acc.institution.split(" ")[0]} ${acc.type === "credit" ? "Ace" : "Savings"} ••${acc.mask}`;
+                const suffix =
+                  acc.type === "checking"
+                    ? "UPI"
+                    : acc.type === "credit"
+                      ? "Ace"
+                      : "Savings";
+                const label = `${acc.institution.split(" ")[0]} ${suffix} ••${acc.mask}`;
                 return (
                   <option key={acc.id} value={label} className="bg-panel text-ink">
                     {label}
