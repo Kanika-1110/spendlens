@@ -1,6 +1,6 @@
-# Personal Finance Dashboard (FinPulse)
+# SpendLens
 
-A responsive, dark-mode **Personal Finance Dashboard** built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, **Lucide Icons**, and **Recharts**—backed by a production-ready **PostgreSQL (Drizzle ORM)** schema and **Plaid API (Sandbox)** route handlers.
+**SpendLens** is a responsive, dark-mode personal finance dashboard built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, **Lucide Icons**, and **Recharts**—backed by a production-ready **PostgreSQL (Drizzle ORM)** schema and **Plaid API (Sandbox)** route handlers.
 
 Runs out of the box in **Demo Mode** tailored for **Indian college students, hostel students, and interns** with realistic **INR (₹)** mock data across 6 months (Jul–Dec 2026) — covering Hostel/PG Rent, Mess bills, Laundry/Dhobi, Canteen, Swiggy, Blinkit, Metro/Rapido, IRCTC, Jio Recharge, Xerox, Internship Stipend, Parents' Allowance, and Hackathon prizes. No API keys or database required to explore locally.
 
@@ -151,4 +151,4 @@ personal-finance-dashboard/
 
 ## License
 
-This project is licensed under the MIT License.
+This project is licensed under the [MIT License](LICENSE).
