@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Personal Finance Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="dashboard">
+      <aside class="sidebar">
+        <button class="brand" aria-label="Finance app home">
+          <span class="brand-mark">$</span>
+        </button>
+
+        <nav class="nav" aria-label="Main navigation">
+          <button class="nav-item active" title="Overview" aria-label="Overview">
+            <svg viewBox="0 0 24 24"><path d="M4 13h6V4H4v9Zm0 7h6v-4H4v4Zm10 0h6v-9h-6v9Zm0-16v4h6V4h-6Z"/></svg>
+          </button>
+          <button class="nav-item" title="Transactions" aria-label="Transactions">
+            <svg viewBox="0 0 24 24"><path d="M7 7h11l-3-3m3 3-3 3M17 17H6l3 3m-3-3 3-3"/></svg>
+          </button>
+          <button class="nav-item" title="Analytics" aria-label="Analytics">
+            <svg viewBox="0 0 24 24"><path d="M5 20V10m7 10V4m7 16v-7"/></svg>
+          </button>
+          <button class="nav-item" title="Cards" aria-label="Cards">
+            <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg>
+          </button>
+        </nav>
+
+        <button class="nav-item settings" title="Settings" aria-label="Settings">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.8 1.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2H12V20a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L7.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 6 14H5.8v-2H6a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L7.2 9 9 7.2l.1.1a1.7 1.7 0 0 0 1.9.3A1.7 1.7 0 0 0 12 6V5.8h2V6a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L18.8 9l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v2H20a1.7 1.7 0 0 0-.6 1Z"/></svg>
+        </button>
+      </aside>
+
+      <section class="content">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Welcome back</p>
+            <h1>Good morning, Alex</h1>
+          </div>
+          <div class="header-actions">
+            <button class="icon-button" aria-label="Notifications">
+              <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></svg>
+              <span class="notification-dot"></span>
+            </button>
+            <button class="avatar" aria-label="Open profile">A</button>
+          </div>
+        </header>
+
+        <div class="summary-grid">
+          <article class="card balance-card">
+            <div class="card-heading">
+              <span>Total balance</span>
+              <button class="more-button" aria-label="More options">•••</button>
+            </div>
+            <div class="balance-row">
+              <strong>$24,562.80</strong>
+              <span class="change positive">+8.2%</span>
+            </div>
+            <div class="chart" aria-label="Balance trend chart">
+              <svg viewBox="0 0 640 150" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#5e80ff" stop-opacity=".30"/>
+                    <stop offset="100%" stop-color="#5e80ff" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <g class="grid-lines">
+                  <line x1="0" y1="25" x2="640" y2="25"/><line x1="0" y1="75" x2="640" y2="75"/><line x1="0" y1="125" x2="640" y2="125"/>
+                </g>
+                <path class="area" d="M0 123 C45 118,55 92,95 96 S150 116,190 88 S245 72,285 82 S345 112,385 76 S445 36,485 48 S545 72,585 38 S620 26,640 18 L640 150 L0 150 Z"/>
+                <path class="line" d="M0 123 C45 118,55 92,95 96 S150 116,190 88 S245 72,285 82 S345 112,385 76 S445 36,485 48 S545 72,585 38 S620 26,640 18"/>
+                <circle cx="640" cy="18" r="5"/>
+              </svg>
+              <div class="chart-labels"><span>Sep 1</span><span>Sep 8</span><span>Sep 15</span><span>Sep 22</span><span>Sep 30</span></div>
+            </div>
+          </article>
+
+          <article class="card spending-card">
+            <div class="card-heading">
+              <span>Spending</span>
+              <button class="period-button">This month <svg viewBox="0 0 20 20"><path d="m6 8 4 4 4-4"/></svg></button>
+            </div>
+            <div class="spending-total">
+              <strong>$3,842.30</strong>
+              <span>of $5,000 limit</span>
+            </div>
+            <div class="progress"><span></span></div>
+            <div class="donut-area">
+              <div class="donut"><div><strong>77%</strong><span>used</span></div></div>
+              <div class="legend">
+                <div><span class="dot housing"></span><p>Housing</p><strong>$1,280</strong></div>
+                <div><span class="dot food"></span><p>Food</p><strong>$860</strong></div>
+                <div><span class="dot transport"></span><p>Transport</p><strong>$620</strong></div>
+                <div><span class="dot other"></span><p>Other</p><strong>$1,082</strong></div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="bottom-grid">
+          <article class="card transactions-card">
+            <div class="card-heading">
+              <span>Recent transactions</span>
+              <button class="text-button">View all</button>
+            </div>
+            <div class="transactions">
+              <div class="transaction"><div class="transaction-icon shopping"><svg viewBox="0 0 24 24"><path d="M6 8h12l-1 11H7L6 8Zm3 0V6a3 3 0 0 1 6 0v2"/></svg></div><div class="transaction-name"><strong>Shopping</strong><span>Today, 10:32 AM</span></div><strong class="amount negative">-$124.50</strong></div>
+              <div class="transaction"><div class="transaction-icon income"><svg viewBox="0 0 24 24"><path d="M12 3v18m6-12-6-6-6 6"/></svg></div><div class="transaction-name"><strong>Salary deposit</strong><span>Yesterday, 9:00 AM</span></div><strong class="amount positive-text">+$4,850.00</strong></div>
+              <div class="transaction"><div class="transaction-icon food"><svg viewBox="0 0 24 24"><path d="M7 3v8m3-8v8M7 7H3m4 4v10m10-18v18m0-18c3 3 3 8 0 10"/></svg></div><div class="transaction-name"><strong>Dining out</strong><span>Sep 27, 7:45 PM</span></div><strong class="amount negative">-$68.20</strong></div>
+            </div>
+          </article>
+
+          <article class="card budgets-card">
+            <div class="card-heading">
+              <span>Budget overview</span>
+              <button class="more-button" aria-label="More options">•••</button>
+            </div>
+            <div class="budget-row"><div><span class="dot housing"></span><strong>Housing</strong></div><span>$1,280 <em>/ $1,500</em></span></div>
+            <div class="progress small"><span style="width:85%"></span></div>
+            <div class="budget-row"><div><span class="dot food"></span><strong>Food & Dining</strong></div><span>$860 <em>/ $1,000</em></span></div>
+            <div class="progress small"><span class="yellow" style="width:86%"></span></div>
+            <div class="budget-row"><div><span class="dot transport"></span><strong>Transport</strong></div><span>$620 <em>/ $800</em></span></div>
+            <div class="progress small"><span class="purple" style="width:77.5%"></span></div>
+          </article>
+        </div>
+      </section>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
