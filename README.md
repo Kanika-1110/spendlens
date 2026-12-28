@@ -1,59 +1,89 @@
-# Personal Finance Dashboard
+# Personal Finance Dashboard (FinPulse)
 
-A dark-mode personal finance dashboard for tracking account balances, categorizing monthly spending, reviewing recent transactions, and monitoring category budgets.
+A responsive, dark-mode **Personal Finance Dashboard** built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, **Lucide Icons**, and **Recharts**—backed by a production-ready **PostgreSQL (Drizzle ORM)** schema and **Plaid API (Sandbox)** route handlers.
 
-> **Current status:** Interactive UI prototype (`index.html`, `styles.css`, `script.js`) built with mock data.  
-> **Planned upgrade:** Full-stack **Next.js + Plaid API (Sandbox) + PostgreSQL** application with persistent accounts, incremental transaction syncing, custom categorization rules, and live SQL-backed analytics.
-
----
-
-## Preview & Current Features
-
-The current repository includes a responsive static dashboard layout featuring:
-
-- **Sidebar navigation** — Overview, Transactions, Analytics, Cards, and Settings views
-- **Balance overview card** — Current balance, month-over-month indicator, and SVG trend chart
-- **Monthly spending breakdown** — Limit progress bar, conic-gradient category donut chart, and legend (Housing, Food, Transport, Other)
-- **Recent transactions list** — Categorized income and expense rows with icons and timestamps
-- **Budget overview** — Per-category spending caps with visual progress bars
-- **Responsive design** — Adapts from desktop (`1440px`) down to tablet and mobile (`320px+`)
+Runs out of the box in **Demo Mode** with realistic **INR (₹)** mock data across 6 months (Jul–Dec 2026)—no API keys or database required to explore locally.
 
 ---
 
-## Planned Full-Stack Architecture
+## Features
 
-| Layer | Technology | Purpose |
-| --- | --- | --- |
-| **Framework** | Next.js (App Router) + TypeScript | Full-stack React, Server Components, API routes & webhooks |
-| **Bank Integration** | Plaid API (`plaid`, `react-plaid-link`) | Sandbox bank linking & `/transactions/sync` cursor updates |
-| **Database** | PostgreSQL (Neon / Supabase) | Users, institutions, accounts, transactions, categories, budgets |
-| **ORM** | Drizzle ORM | Type-safe schema, migrations, and SQL aggregation queries |
-| **Validation & Security** | Zod + Node `crypto` (AES-256-GCM) | Runtime request validation & encrypted Plaid access tokens at rest |
-| **UI & Data Viz** | Tailwind CSS, shadcn/ui, Recharts, TanStack Table | Interactive charts and filterable/sortable transaction tables |
-| **Fallback Import** | PapaParse | CSV bank statement upload without requiring bank linking |
-| **Testing** | Vitest | Unit tests for sync idempotency, transfer handling, and rules |
-| **Deployment** | Vercel + Neon/Supabase | Live portfolio deployment |
+### Overview (`/`)
+- **4 KPI summary cards (INR ₹)** — Total Balance, Monthly Income, Monthly Expenses, and Savings Rate with month-over-month deltas
+- **Income vs Expenses Bar Chart (Recharts)** — 6-month grouped bar comparison with custom dark tooltip showing net savings
+- **Category Breakdown Donut Chart (Recharts)** — Interactive donut chart with centered total spent, percentage share, and color-coded legend
+- **Recent Transactions & Budget Snapshot** — Quick overview of latest activity and top category utilization
+- **Month switcher & live entry modal** — Switch across months or add new income/expense entries and watch all cards, charts, and budgets update immediately
+
+### Transactions (`/transactions`)
+- Search by merchant, note, or category
+- Filter by date scope (selected month / all 6 months), type (`Income` / `Expense`), and category
+- Live filtered summary totals (matching income, expenses, and net cashflow in ₹)
+- One-click **Export CSV** download and transaction deletion
+
+### Budgets (`/budgets`)
+- Overall monthly budget summary & utilization progress bar
+- Per-category budget cards with remaining / over-budget indicators
+- Inline editing of monthly category limits reflected live across the app
+
+### Backend & Security Foundation
+- **Drizzle ORM PostgreSQL schema** (`src/db/schema.ts`) for `users`, `plaid_items`, `accounts`, `transactions`, `budgets`, and `category_rules` with proper indexes and idempotent unique constraints
+- **AES-256-GCM encryption helper** (`src/lib/crypto.ts`) to encrypt Plaid `access_token`s at rest before saving to PostgreSQL
+- **Plaid API routes**:
+  - `GET /api/health` — reports active mode (`demo` vs `live`) and integration status
+  - `POST /api/plaid/create-link-token` — creates a Plaid Link token (returns `503` setup message in Demo Mode)
+  - `POST /api/plaid/exchange-token` — validates with Zod, exchanges `public_token`, encrypts & persists `access_token`
+  - `POST /api/plaid/sync` — incremental cursor-based `/transactions/sync` handler
 
 ---
 
-## Getting Started (Current Prototype)
+## Tech Stack
 
-No build step is required to preview the current UI:
+| Layer | Technology |
+| --- | --- |
+| **Framework** | Next.js (App Router) + React + TypeScript |
+| **Styling & UI** | Tailwind CSS + Lucide React |
+| **Charts** | Recharts |
+| **Database & ORM** | PostgreSQL (`@neondatabase/serverless`) + Drizzle ORM |
+| **Bank Integration** | Plaid API (`plaid`, `react-plaid-link`) in Sandbox mode |
+| **Validation & Security** | Zod + Node.js `crypto` (AES-256-GCM) |
+| **CSV Utility** | PapaParse + native CSV export |
 
-1. Clone the repository:
+---
+
+## Getting Started
+
+### Prerequisites
+- **Node.js** v20+ LTS and `npm`
+
+### Run locally (Demo Mode — no keys needed)
+
+```bash
+git clone https://github.com/Kanika-1110/personal-finance-dashboard.git
+cd personal-finance-dashboard
+npm install
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+### Optional: Connect PostgreSQL (Neon) & Plaid Sandbox
+
+1. Copy `.env.example` to `.env.local`:
    ```bash
-   git clone https://github.com/Kanika-1110/personal-finance-dashboard.git
-   cd personal-finance-dashboard
+   cp .env.example .env.local
    ```
-2. Open `index.html` directly in your browser (or serve it with VS Code **Live Server**).
+2. Fill in:
+   - `DATABASE_URL` — from [Neon](https://neon.tech) or [Supabase](https://supabase.com)
+   - `PLAID_CLIENT_ID` & `PLAID_SECRET` — free Sandbox keys from [Plaid Dashboard](https://dashboard.plaid.com/signup)
+   - `ENCRYPTION_KEY` — 32-byte hex key (`node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`)
+   - `AUTH_SECRET` — random secret (`node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`)
+3. Push the Drizzle schema:
+   ```bash
+   npm run db:push
+   ```
 
-### Prerequisites for Upcoming Full-Stack Version
-
-- **Node.js** v20+ LTS (`npm`)
-- **PostgreSQL** database URL (free tier via [Neon](https://neon.tech) or [Supabase](https://supabase.com))
-- **Plaid Developer Account** (free Sandbox keys via [Plaid Dashboard](https://dashboard.plaid.com/signup))
-
-Copy `.env.example` to `.env.local` once the Next.js app is initialized and fill in your credentials. **Never commit `.env.local` or real API secrets.**
+> **Note:** Never commit `.env.local` or real API secrets.
 
 ---
 
@@ -61,11 +91,25 @@ Copy `.env.example` to `.env.local` once the Next.js app is initialized and fill
 
 ```text
 personal-finance-dashboard/
-├── index.html      # Dashboard markup and layout structure
-├── styles.css      # Dark theme variables, grid layout, and responsive styles
-├── script.js       # Navigation state and button interaction micro-animations
-├── .env.example    # Environment variable placeholders for the full-stack build
-├── .gitignore      # Excludes local secrets, dependencies, and build artifacts
+├── src/
+│   ├── app/
+│   │   ├── api/
+│   │   │   ├── health/route.ts
+│   │   │   └── plaid/                  # Link token, token exchange & sync routes
+│   │   ├── budgets/page.tsx            # Budgets management view
+│   │   ├── transactions/page.tsx       # Searchable/filterable transactions view
+│   │   ├── globals.css                 # Dark-mode theme tokens & Tailwind v4 config
+│   │   ├── layout.tsx                  # Root layout with fonts & FinanceProvider
+│   │   └── page.tsx                    # Overview dashboard
+│   ├── components/                     # AppShell, SummaryCards, Recharts widgets, modal
+│   ├── db/                             # Drizzle schema & Neon HTTP client
+│   └── lib/                            # INR formatting, analytics, crypto, mock data
+├── prototype/                          # Original static HTML/CSS/JS prototype backup
+├── drizzle.config.ts
+├── next.config.ts
+├── postcss.config.mjs
+├── tsconfig.json
+├── .env.example
 └── README.md
 ```
 
@@ -73,28 +117,13 @@ personal-finance-dashboard/
 
 ## Roadmap
 
-- [x] Dark-mode responsive dashboard UI prototype
-- [x] Balance trend, category donut, recent transactions, and budget widgets
-- [ ] Migrate prototype UI to **Next.js (App Router) + TypeScript + Tailwind CSS**
-- [ ] Set up **PostgreSQL** schema & migrations (**Drizzle ORM**)
-- [ ] Add authentication & one-click read-only **Demo Mode**
-- [ ] Integrate **Plaid Sandbox Link** + encrypted `access_token` storage
-- [ ] Implement `/transactions/sync` cursor updates & webhook handler
-- [ ] Add manual/rule-based categorization and internal transfer deduplication
-- [ ] Add CSV statement import fallback (`PapaParse`)
-- [ ] Replace static charts with dynamic SQL-backed **Recharts** visualizations
-- [ ] Add **Vitest** unit tests and deploy to **Vercel**
-
----
-
-## Security Notes (Planned)
-
-- Plaid `access_token`s will be encrypted server-side (AES-256-GCM) before storage and never sent to the browser.
-- All environment secrets live exclusively in `.env.local` (gitignored).
-- Demo mode uses seeded sample data with no real financial credentials required.
-
----
-
-## License
-
-This project is open for learning and portfolio use. Feel free to add an MIT license file if you plan to accept contributions.
+- [x] Responsive dark-mode dashboard prototype (backed up in `prototype/`)
+- [x] Next.js (App Router) + TypeScript + Tailwind CSS + Lucide + Recharts UI
+- [x] Sidebar navigation (Overview, Transactions, Budgets) & mobile bottom nav
+- [x] 4 INR (₹) KPI summary cards, Category Donut Chart & Income-vs-Expense Bar Chart
+- [x] Interactive month switcher, live Add Entry modal, CSV export & editable budgets
+- [x] Drizzle PostgreSQL schema, AES-256-GCM encryption & Plaid Sandbox API routes
+- [ ] Wire live Neon PostgreSQL queries & persisted user auth (Auth.js / Better Auth)
+- [ ] Persist Plaid `/transactions/sync` added/modified/removed rows & add webhook verification
+- [ ] Add CSV statement import UI & rule-based merchant auto-categorization
+- [ ] Add Vitest unit tests & deploy to Vercel
