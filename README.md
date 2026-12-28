@@ -110,6 +110,7 @@ personal-finance-dashboard/
 ├── postcss.config.mjs
 ├── tsconfig.json
 ├── .env.example
+├── LICENSE
 └── README.md
 ```
 
@@ -127,3 +128,9 @@ personal-finance-dashboard/
 - [ ] Persist Plaid `/transactions/sync` added/modified/removed rows & add webhook verification
 - [ ] Add CSV statement import UI & rule-based merchant auto-categorization
 - [ ] Add Vitest unit tests & deploy to Vercel
+
+---
+
+## License
+
+This project is licensed under the MIT License.
