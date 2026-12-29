@@ -60,8 +60,8 @@ Runs out of the box in **Demo Mode** tailored for **Indian college students, hos
 ### Run locally (Demo Mode — no keys needed)
 
 ```bash
-git clone https://github.com/Kanika-1110/personal-finance-dashboard.git
-cd personal-finance-dashboard
+git clone https://github.com/Kanika-1110/spendlens.git
+cd spendlens
 npm install
 npm run dev
 ```
@@ -104,7 +104,7 @@ When no user is logged in (or when Supabase keys aren't set), the app automatica
 ## Project Structure
 
 ```text
-personal-finance-dashboard/
+spendlens/
 ├── src/
 │   ├── app/
 │   │   ├── api/
